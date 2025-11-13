@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}
+        Chai aur Django
+      {% endblock %}
+    </title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Optional: Add your own Tailwind config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              chai: '#f97316' // warm orange accent
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+
+  <body class="bg-gray-50 text-gray-900 min-h-screen">
+    <!-- NAVBAR -->
+    <nav class="h-16 bg-gray-800 text-white shadow-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <!-- Left section -->
+          <div class="flex items-center space-x-3">
+            <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500" alt="Logo" class="h-8 w-8" />
+            <a href="/" class="text-xl font-semibold text-white hover:text-chai transition-colors">Chai aur Django</a>
+          </div>
+
+          <!-- Center links -->
+          <div class="hidden sm:flex items-center space-x-6">
+            {% if user.is_authenticated %}
+              <form method="post" action="{% url 'logout' %}" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="px-4 py-2 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition duration-200">Log out</button>
+              </form>
+            {% else %}
+              <a href="{% url 'login' %}" class="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-200">Log In</a>
+              <a href="{% url 'register' %}" class="px-4 py-2 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition duration-200">Register</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="sm:hidden border-t border-gray-700 bg-gray-800">
+        <div class="px-2 py-3 space-y-1"></div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="min-h-[calc(100vh-4rem-5rem)] max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+      {% block content %}
+
+      {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="h-16 bg-gray-900 text-gray-400 text-center py-6 mt-10">
+      <p>© 2025 Chai aur Django — Brewed with ☕ & ❤️</p>
+    </footer>
+  </body>
+</html>

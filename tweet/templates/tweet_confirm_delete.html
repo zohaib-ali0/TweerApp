@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  Chai aur Tweet
+{% endblock %}
+
+{% block content %}
+  <h1 class="text-3xl font-bold underline">Are you sure you want to delete the tweet?</h1>
+  <form method="post">
+    {% csrf_token %}
+    <button>
+      Delete
+    </button>
+  </form>
+  <a href="{% url 'tweet_list' %} ">Cancal</a>
+{% endblock %}
